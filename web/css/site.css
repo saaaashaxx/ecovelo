@@ -1,21 +1,42 @@
+
+/* ========================================
+   ОСНОВНЫЕ НАСТРОЙКИ
+======================================== */
+
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 body {
     animation: fadeIn 0.6s ease-in-out;
+    background-color: #f5f7f2;
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
 }
+
+/* ========================================
+   АНИМАЦИЯ КНОПОК
+======================================== */
 
 @keyframes pulseThreeSteps {
     0% {
         transform: scale(1);
         box-shadow: 0 0 0 0 rgba(22, 101, 52, 0.6);
     }
+
     50% {
         transform: scale(1.05);
         box-shadow: 0 0 0 12px rgba(22, 101, 52, 0);
     }
+
     100% {
         transform: scale(1);
         box-shadow: 0 0 0 0 rgba(22, 101, 52, 0);
@@ -26,17 +47,9 @@ body {
     animation: pulseThreeSteps 2s infinite;
 }
 
-.help-block,
-.invalid-feedback {
-    color: red;
-}
-
-body {
-    background-color: #f5f7f2;
-    font-family: Arial, sans-serif;
-    color: #333;
-    margin: 0;
-}
+/* ========================================
+   НАВИГАЦИЯ
+======================================== */
 
 .bg-green {
     background-color: #315b43 !important;
@@ -55,34 +68,57 @@ body {
     color: #d7e8b5 !important;
 }
 
+/* ========================================
+   ГЛАВНЫЙ БАННЕР
+======================================== */
+
 .main-banner {
     background:
-        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
-        url('/web/images/hero.jpg') center/cover no-repeat;
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+        ),
+        url("../images/hero.jpg") center / cover no-repeat;
+
     color: white;
     text-align: center;
-    padding: 110px 20px;
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
+    min-height: 400px;
+    padding: 100px 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 12px;
     margin-top: 20px;
-    border-radius: 0;
 }
 
 .main-banner h1 {
+    color: white;
     font-size: 38px;
     font-weight: bold;
 }
 
 .main-banner p {
+    color: white;
     font-size: 17px;
     margin: 20px 0;
 }
+
+/* ========================================
+   ЗАГОЛОВКИ СЕКЦИЙ
+======================================== */
 
 .section-heading {
     color: #315b43;
     margin-top: 45px;
     margin-bottom: 30px;
 }
+
+/* ========================================
+   КАРТОЧКИ ПРЕИМУЩЕСТВ
+======================================== */
 
 .info-card {
     background: white;
@@ -103,6 +139,11 @@ body {
     line-height: 1.6;
 }
 
+/* ========================================
+   КАРТОЧКИ МАРШРУТОВ И ВЕЛОСИПЕДОВ
+======================================== */
+
+.popular-route,
 .bike-card {
     background: white;
     padding: 15px;
@@ -111,70 +152,57 @@ body {
     border: 1px solid #e0e7dc;
     text-align: center;
     height: calc(100% - 25px);
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
+.popular-route:hover,
+.bike-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Одинаковые фотографии */
+
+.popular-route img,
 .bike-card img {
     width: 100%;
     height: 190px;
     object-fit: cover;
     border-radius: 5px;
+    display: block;
 }
 
+/* Заголовки карточек */
+
+.popular-route h3,
 .bike-card h3 {
     color: #315b43;
     margin-top: 15px;
-}
-
-.bike-card p {
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.bike-card strong {
-    color: #315b43;
-}
-
-.popular-route {
-    height: 250px;
-    padding: 20px;
-    margin-bottom: 25px;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    color: white;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    text-align: left;
-}
-
-.popular-route h3 {
-    font-size: 22px;
+    font-size: 21px;
     font-weight: bold;
 }
 
-.popular-route p {
-    margin-bottom: 0;
+/* Описания карточек */
+
+.popular-route p,
+.bike-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
 }
 
-.route-forest {
-    background-image:
-        linear-gradient(to top, rgba(0,0,0,0.8), transparent),
-        url('/web/images/forestb.jpg');
+/* Стоимость велосипедов */
+
+.bike-card strong {
+    color: #315b43;
+    font-size: 15px;
 }
 
-.route-mountain {
-    background-image:
-        linear-gradient(to top, rgba(0,0,0,0.8), transparent),
-        url('/web/images/mountb.jpg');
-}
-
-.route-city {
-    background-image:
-        linear-gradient(to top, rgba(0,0,0,0.8), transparent),
-        url('/web/images/cityb.jpg');
-}
+/* ========================================
+   НИЖНИЙ БЛОК С ПРИЗЫВОМ
+======================================== */
 
 .route-block {
     background: #e2eadf;
@@ -188,6 +216,10 @@ body {
     color: #315b43;
 }
 
+/* ========================================
+   КНОПКИ
+======================================== */
+
 .btn-success {
     background-color: #315b43;
     border-color: #315b43;
@@ -198,17 +230,18 @@ body {
     border-color: #244631;
 }
 
-.footer {
-    background: #315b43;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 30px;
+/* ========================================
+   ФОРМЫ И ОШИБКИ
+======================================== */
+
+.help-block,
+.invalid-feedback {
+    color: red;
 }
 
-.footer p {
-    margin: 5px;
-}
+/* ========================================
+   СТРАНИЦА О НАС
+======================================== */
 
 .about-page {
     background: white;
@@ -236,6 +269,10 @@ body {
     border-radius: 8px;
     margin: 15px 0 25px;
 }
+
+/* ========================================
+   СТРАНИЦА КОНТАКТОВ
+======================================== */
 
 .contact-page {
     background: white;
@@ -269,31 +306,77 @@ body {
     margin-top: 10px;
 }
 
+/* ========================================
+   ХЛЕБНЫЕ КРОШКИ
+======================================== */
+
 .breadcrumb-item + .breadcrumb-item::before {
     content: "/";
     padding: 0 8px;
 }
 
+/* ========================================
+   ПОДВАЛ
+======================================== */
+
+.footer {
+    background: #315b43;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.footer p {
+    margin: 5px;
+}
+
+/* ========================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+======================================== */
+
 @media (max-width: 768px) {
 
     .main-banner {
+        min-height: 300px;
         padding: 65px 15px;
+        border-radius: 8px;
     }
 
     .main-banner h1 {
         font-size: 28px;
     }
 
-    .bike-card img {
-        height: 220px;
+    .main-banner p {
+        font-size: 15px;
     }
 
-    .popular-route {
+    .section-heading {
+        margin-top: 30px;
+        margin-bottom: 20px;
+    }
+
+    .popular-route,
+    .bike-card {
+        height: auto;
+        margin-bottom: 20px;
+    }
+
+    .popular-route img,
+    .bike-card img {
         height: 220px;
     }
 
     .about-page,
     .contact-page {
         padding: 20px;
+    }
+
+    .route-block {
+        padding: 30px 15px;
+    }
+
+    .navbar-brand {
+        font-size: 21px;
     }
 }
