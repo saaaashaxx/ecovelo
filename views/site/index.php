@@ -5,7 +5,7 @@ $this->title = 'EcoVelo - Аренда электровелосипедов';
 <div class="main-banner">
     <h1>Добро пожаловать в EcoVelo!</h1>
     <p>Арендуй электровелосипед и отправляйся на прогулку по красивым местам.</p>
-    <a href="#bikes" class="btn btn-success">Выбрать велосипед</a>
+    <a href="<?= \yii\helpers\Url::to(['/rental/create']) ?>" class="btn btn-success btn-lg pulse-button">Арендовать электровелосипед</a>
 </div>
 
 <h2 class="text-center section-heading">Почему выбирают нас?</h2>

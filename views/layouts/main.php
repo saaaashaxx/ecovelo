@@ -28,13 +28,30 @@ NavBar::begin([
     'options' => ['class' => 'navbar navbar-expand-md navbar-dark bg-green'],
 ]);
 
+$items = [
+    ['label' => 'Главная', 'url' => ['/site/index']],
+    ['label' => 'О нас', 'url' => ['/site/about']],
+    ['label' => 'Контакты', 'url' => ['/site/contact']],
+];
+
+if (!Yii::$app->user->isGuest) {
+    $items[] = ['label' => 'Заявки', 'url' => ['/rental/index']];
+    if (Yii::$app->user->identity->isAdmin()) {
+        $items[] = ['label' => 'Админ-панель', 'url' => ['/admin/index']];
+    }
+    $items[] = [
+        'label' => 'Выход (' . Html::encode(Yii::$app->user->identity->email) . ')',
+        'url' => ['/site/logout'],
+        'linkOptions' => ['data-method' => 'post'],
+    ];
+} else {
+    $items[] = ['label' => 'Регистрация', 'url' => ['/user/create']];
+    $items[] = ['label' => 'Вход', 'url' => ['/site/login']];
+}
+
 echo Nav::widget([
     'options' => ['class' => 'navbar-nav ml-auto'],
-    'items' => [
-        ['label' => 'Главная', 'url' => ['/site/index']],
-        ['label' => 'О нас', 'url' => ['/site/about']],
-        ['label' => 'Контакты', 'url' => ['/site/contact']],
-    ],
+    'items' => $items,
 ]);
 
 NavBar::end();
