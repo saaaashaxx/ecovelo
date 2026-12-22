@@ -1,0 +1,266 @@
+body {
+    background-color: #f5f7f2;
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
+}
+
+.bg-green {
+    background-color: #315b43 !important;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: white !important;
+}
+
+.nav-link:hover {
+    color: #d7e8b5 !important;
+}
+
+.main-banner {
+    background:
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url('/web/images/hero.jpg') center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: 110px 20px;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: 20px;
+    border-radius: 0;
+}
+
+.main-banner h1 {
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.main-banner p {
+    font-size: 17px;
+    margin: 20px 0;
+}
+
+.section-heading {
+    color: #315b43;
+    margin-top: 45px;
+    margin-bottom: 30px;
+}
+
+.info-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #e0e7dc;
+    height: calc(100% - 20px);
+}
+
+.info-card h3 {
+    color: #315b43;
+    font-size: 21px;
+}
+
+.info-card p {
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+.bike-card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    border: 1px solid #e0e7dc;
+    text-align: center;
+    height: calc(100% - 25px);
+}
+
+.bike-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.bike-card h3 {
+    color: #315b43;
+    margin-top: 15px;
+}
+
+.bike-card p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.bike-card strong {
+    color: #315b43;
+}
+
+.popular-route {
+    height: 250px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: white;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: left;
+}
+
+.popular-route h3 {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.popular-route p {
+    margin-bottom: 0;
+}
+
+.route-forest {
+    background-image:
+        linear-gradient(to top, rgba(0,0,0,0.8), transparent),
+        url('/web/images/forestb.jpg');
+}
+
+.route-mountain {
+    background-image:
+        linear-gradient(to top, rgba(0,0,0,0.8), transparent),
+        url('/web/images/mountb.jpg');
+}
+
+.route-city {
+    background-image:
+        linear-gradient(to top, rgba(0,0,0,0.8), transparent),
+        url('/web/images/cityb.jpg');
+}
+
+.route-block {
+    background: #e2eadf;
+    text-align: center;
+    padding: 40px 20px;
+    margin: 30px 0;
+    border-radius: 8px;
+}
+
+.route-block h2 {
+    color: #315b43;
+}
+
+.btn-success {
+    background-color: #315b43;
+    border-color: #315b43;
+}
+
+.btn-success:hover {
+    background-color: #244631;
+    border-color: #244631;
+}
+
+.footer {
+    background: #315b43;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.footer p {
+    margin: 5px;
+}
+
+.about-page {
+    background: white;
+    padding: 30px;
+    margin-top: 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+.about-page h1,
+.about-page h3 {
+    color: #315b43;
+    margin-bottom: 20px;
+}
+
+.about-page p,
+.about-page li {
+    line-height: 1.8;
+}
+
+.about-image {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 15px 0 25px;
+}
+
+.contact-page {
+    background: white;
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 8px;
+}
+
+.contact-page h1,
+.contact-page h3 {
+    color: #315b43;
+    margin-bottom: 20px;
+}
+
+.contact-info {
+    background: #e2eadf;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    line-height: 1.8;
+}
+
+.contact-page .form-control {
+    border-radius: 5px;
+}
+
+.contact-page .btn-success {
+    margin-top: 10px;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    content: "/";
+    padding: 0 8px;
+}
+
+@media (max-width: 768px) {
+
+    .main-banner {
+        padding: 65px 15px;
+    }
+
+    .main-banner h1 {
+        font-size: 28px;
+    }
+
+    .bike-card img {
+        height: 220px;
+    }
+
+    .popular-route {
+        height: 220px;
+    }
+
+    .about-page,
+    .contact-page {
+        padding: 20px;
+    }
+}
