@@ -1,49 +1,64 @@
 <?php
 
-/* @var $this yii\web\View */
-/* @var $form yii\bootstrap4\ActiveForm */
-/* @var $model app\models\LoginForm */
-
 use yii\bootstrap4\ActiveForm;
 use yii\bootstrap4\Html;
 
-$this->title = 'Login';
+$this->title = 'Вход в аккаунт';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
+
 <div class="site-login">
+
     <h1><?= Html::encode($this->title) ?></h1>
 
-    <p>Please fill out the following fields to login:</p>
+    <p>Пожалуйста, заполните поля для входа в аккаунт:</p>
 
     <?php $form = ActiveForm::begin([
         'id' => 'login-form',
         'layout' => 'horizontal',
         'fieldConfig' => [
             'template' => "{label}\n{input}\n{error}",
-            'labelOptions' => ['class' => 'col-lg-1 col-form-label mr-lg-3'],
-            'inputOptions' => ['class' => 'col-lg-3 form-control'],
-            'errorOptions' => ['class' => 'col-lg-7 invalid-feedback'],
+            'labelOptions' => ['class' => 'col-lg-2 col-form-label'],
+            'inputOptions' => ['class' => 'col-lg-4 form-control'],
+            'errorOptions' => ['class' => 'col-lg-6 invalid-feedback'],
         ],
     ]); ?>
 
-        <?= $form->field($model, 'username')->textInput(['autofocus' => true]) ?>
+    <?= $form->field($model, 'username')->textInput([
+        'autofocus' => true,
+        'placeholder' => 'Введите логин или email',
+    ]) ?>
 
-        <?= $form->field($model, 'password')->passwordInput() ?>
+    <?= $form->field($model, 'password')->passwordInput([
+        'placeholder' => 'Введите пароль',
+    ]) ?>
 
-        <?= $form->field($model, 'rememberMe')->checkbox([
-            'template' => "<div class=\"offset-lg-1 col-lg-3 custom-control custom-checkbox\">{input} {label}</div>\n<div class=\"col-lg-8\">{error}</div>",
-        ]) ?>
-
-        <div class="form-group">
-            <div class="offset-lg-1 col-lg-11">
-                <?= Html::submitButton('Login', ['class' => 'btn btn-primary', 'name' => 'login-button']) ?>
-            </div>
+    <div class="form-group row">
+        <div class="offset-lg-2 col-lg-10">
+            <?= Html::activeCheckbox($model, 'rememberMe', [
+                'label' => 'Запомнить меня',
+                'labelOptions' => [
+                    'style' => 'display: inline; cursor: pointer; margin-left: 5px;',
+                ],
+                'uncheck' => '0',
+                'value' => '1',
+            ]) ?>
         </div>
+    </div>
+
+    <div class="form-group">
+        <div class="offset-lg-2 col-lg-10">
+            <?= Html::submitButton('Войти', [
+                'class' => 'btn btn-success',
+                'name' => 'login-button',
+            ]) ?>
+        </div>
+    </div>
 
     <?php ActiveForm::end(); ?>
 
-    <div class="offset-lg-1" style="color:#999;">
-        You may login with <strong>admin/admin</strong> or <strong>demo/demo</strong>.<br>
-        To modify the username/password, please check out the code <code>app\models\User::$users</code>.
+    <div style="color: #777; margin-top: 20px;">
+        <p>Введите свои данные для входа в систему EcoVelo.</p>
     </div>
+
 </div>

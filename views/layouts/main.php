@@ -1,9 +1,9 @@
 <?php
 
 use yii\helpers\Html;
+use yii\helpers\Url;
 use yii\bootstrap4\Nav;
 use yii\bootstrap4\NavBar;
-
 use app\assets\AppAsset;
 
 AppAsset::register($this);
@@ -36,13 +36,17 @@ $items = [
 
 if (!Yii::$app->user->isGuest) {
     $items[] = ['label' => 'Заявки', 'url' => ['/rental/index']];
+
     if (Yii::$app->user->identity->isAdmin()) {
         $items[] = ['label' => 'Админ-панель', 'url' => ['/admin/index']];
     }
+
     $items[] = [
         'label' => 'Выход (' . Html::encode(Yii::$app->user->identity->email) . ')',
         'url' => ['/site/logout'],
-        'linkOptions' => ['data-method' => 'post'],
+        'linkOptions' => [
+            'data-method' => 'post',
+        ],
     ];
 } else {
     $items[] = ['label' => 'Регистрация', 'url' => ['/user/create']];
@@ -58,15 +62,13 @@ NavBar::end();
 ?>
 
 <div class="container">
-
     <?= \app\widgets\Alert::widget() ?>
-
     <?= $content ?>
-
 </div>
+
 <footer class="footer">
     <div class="container">
-        <p>EcoVelo - аренда электровелосипедов</p>
+        <p>EcoVelo — аренда электровелосипедов</p>
         <p>© <?= date('Y') ?> Все права защищены</p>
     </div>
 </footer>

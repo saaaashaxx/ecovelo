@@ -5,11 +5,12 @@ namespace app\controllers;
 use app\models\User;
 use app\models\UserSearch;
 use app\models\Role;
+use Yii;
 use yii\helpers\ArrayHelper;
 use yii\web\Controller;
-use Yii;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\filters\AccessControl;
 
 class UserController extends Controller
 {
@@ -35,7 +36,7 @@ class UserController extends Controller
                     ],
                 ],
                 'verbs' => [
-                    'class' => VerbFilter::className(),
+                    'class' => VerbFilter::class,
                     'actions' => [
                         'delete' => ['POST'],
                     ],
@@ -47,7 +48,7 @@ class UserController extends Controller
     public function actionIndex()
     {
         $searchModel = new UserSearch();
-        $dataProvider = $searchModel->search($this->request->queryParams);
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -66,30 +67,41 @@ class UserController extends Controller
     {
         $model = new User();
 
-        if (!Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin()) {
-            $isAdmin = true;
-        } else {
-            $isAdmin = false;
+        $isAdmin = !Yii::$app->user->isGuest
+            && Yii::$app->user->identity->isAdmin();
+
+        if (!$isAdmin) {
             $model->role_id = 2;
         }
 
         if ($model->load(Yii::$app->request->post())) {
+
             if (!$isAdmin) {
                 $model->role_id = 2;
             }
+
             $password = $model->password_hash;
 
             $model->password_hash = Yii::$app->security
                 ->generatePasswordHash($password);
 
             if ($model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
+                Yii::$app->session->setFlash(
+                    'success',
+                    'Регистрация прошла успешно! Теперь войдите в аккаунт.'
+                );
+
+                return $this->redirect(['/site/login']);
             }
         }
 
         return $this->render('create', [
             'model' => $model,
-            'roles' => ArrayHelper::map(Role::find()->all(), 'id', 'role'),
+            'roles' => ArrayHelper::map(
+                Role::find()->all(),
+                'id',
+                'role'
+            ),
         ]);
     }
 
@@ -97,13 +109,21 @@ class UserController extends Controller
     {
         $model = $this->findModel($id);
 
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+        if (
+            Yii::$app->request->isPost
+            && $model->load(Yii::$app->request->post())
+            && $model->save()
+        ) {
             return $this->redirect(['view', 'id' => $model->id]);
         }
 
         return $this->render('update', [
             'model' => $model,
-            'roles' => ArrayHelper::map(Role::find()->all(), 'id', 'role'),
+            'roles' => ArrayHelper::map(
+                Role::find()->all(),
+                'id',
+                'role'
+            ),
         ]);
     }
 

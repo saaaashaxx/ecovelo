@@ -5,7 +5,6 @@ namespace app\models;
 use Yii;
 use yii\web\IdentityInterface;
 
-
 class User extends \yii\db\ActiveRecord implements IdentityInterface
 {
     public static function tableName()
@@ -76,13 +75,16 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
         return false;
     }
 
-    /** Проверяет роль администратора (поле role в таблице role). */
+    public static function findByUsername($username)
+    {
+        return static::findOne(['email' => $username]);
+    }
+
     public function isAdmin()
     {
         return $this->role !== null && $this->role->role === 'admin';
     }
 
-    // Проверка пароля
     public function validatePassword($password)
     {
         return Yii::$app->security->validatePassword(
