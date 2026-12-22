@@ -18,6 +18,22 @@ class UserController extends Controller
         return array_merge(
             parent::behaviors(),
             [
+                'access' => [
+                    'class' => AccessControl::class,
+                    'rules' => [
+                        [
+                            'actions' => ['create'],
+                            'allow' => true,
+                        ],
+                        [
+                            'allow' => true,
+                            'roles' => ['@'],
+                            'matchCallback' => function () {
+                                return Yii::$app->user->identity->isAdmin();
+                            },
+                        ],
+                    ],
+                ],
                 'verbs' => [
                     'class' => VerbFilter::className(),
                     'actions' => [
@@ -50,7 +66,17 @@ class UserController extends Controller
     {
         $model = new User();
 
+        if (!Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin()) {
+            $isAdmin = true;
+        } else {
+            $isAdmin = false;
+            $model->role_id = 2;
+        }
+
         if ($model->load(Yii::$app->request->post())) {
+            if (!$isAdmin) {
+                $model->role_id = 2;
+            }
             $password = $model->password_hash;
 
             $model->password_hash = Yii::$app->security
